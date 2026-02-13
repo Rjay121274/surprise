@@ -295,6 +295,79 @@ input {
     opacity: 0;
   }
 }
+/* 📄 Offer Letter */
+.offerScreen {
+  position: fixed;
+  inset: 0;
+  background: #fff0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 1.5s ease;
+  z-index: 30;
+}
+
+.offerCard {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+#acceptBtn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* 💍 Forever screen */
+.foreverScreen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 2s ease;
+  z-index: 40;
+}
+
+.foreverText {
+  color: white;
+  font-size: 32px;
+  text-align: center;
+  text-shadow: 0 0 20px pink, 0 0 40px red;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 40px red; }
+}
 
 </style>
 </head>
@@ -344,6 +417,38 @@ input {
   <div class="ring">💍</div>
   <div class="proposalText" id="proposalMsg"></div>
 </div>
+
+<!-- 📄 OFFER LETTER SCREEN -->
+<div class="offerScreen" id="offerScreen">
+  <div class="offerCard">
+    <h2>💌 Official Offer Letter</h2>
+    <p>
+      Dear <span id="offerName"></span>,<br><br>
+
+      We are happy to inform you that you have been  
+      <b>selected as the Permanent Valentine</b>  
+      for the position in my heart which was vacant  
+      for the past <b>29 years</b>. ❤️<br><br>
+
+      Benefits include:
+      <br>• Unlimited Love 💖  
+      <br>• Lifetime Care 🫶  
+      <br>• Daily Cute Fights 😌  
+      <br>• Forever Together Promise 💍
+    </p>
+
+    <button id="acceptBtn">Accept Offer 💘</button>
+  </div>
+</div>
+
+<!-- 💍 FINAL FOREVER SCREEN -->
+<div class="foreverScreen" id="foreverScreen">
+  <div class="foreverText">
+    💍 You are selected forever 💖<br>
+    No resignation… No transfer… Only love 🫶
+  </div>
+</div>
+
 
 <script>
 const loginCard = document.getElementById('loginCard');
@@ -569,6 +674,48 @@ function launchFireworks() {
     setTimeout(() => spark.remove(), 1000);
   }
 }
+const offerScreen = document.getElementById("offerScreen");
+const foreverScreen = document.getElementById("foreverScreen");
+const offerName = document.getElementById("offerName");
+const acceptBtn = document.getElementById("acceptBtn");
+
+/* Show offer letter AFTER ring proposal */
+function showRingProposal() {
+  const ringScreen = document.getElementById("ringScreen");
+  const proposalMsg = document.getElementById("proposalMsg");
+
+  proposalMsg.innerHTML = `
+    ${valentineName} ❤️ <br>
+    Eppavum kooda irukanumnu tha thonuthu irupiya?💖 <br>
+    Valantine days ku first time propose pannirukean 💖
+    <div class="marryText">
+      Not possible nu tha solluva but irunthalum, Will you marry me? 💍
+    </div>
+  `;
+
+  ringScreen.style.opacity = 1;
+  ringScreen.style.pointerEvents = "auto";
+
+  startRosePetals();   // 🌹 petals
+  launchFireworks();   // 💫 fireworks behind ring
+
+  /* After 4 sec → show offer letter */
+  setTimeout(() => {
+    offerName.innerText = valentineName;
+    offerScreen.style.opacity = 1;
+    offerScreen.style.pointerEvents = "auto";
+  }, 4000);
+}
+
+
+/* Accept button → forever screen */
+acceptBtn.addEventListener("click", () => {
+  offerScreen.style.opacity = 0;
+  offerScreen.style.pointerEvents = "none";
+
+  foreverScreen.style.opacity = 1;
+  foreverScreen.style.pointerEvents = "auto";
+});
 
 
 </script>
