@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine Surprise 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  overflow: hidden;
+}
+
+/* 🌸 REENA glowing background (NO interaction change) */
+body::before {
+  content: "REENA 💖 REENA 💖 REENA REENA";
+  position: fixed;
+  font-size: 80px;
+  color: rgba(255,255,255,0.08);
+  top: 40%;
+  left: -10%;
+  transform: rotate(-20deg);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: slide 25s linear infinite;
+}
+
+@keyframes slide {
+  from { transform: translateX(-20%) rotate(-20deg); }
+  to { transform: translateX(20%) rotate(-20deg); }
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 460px;
+  width: 90%;
+  position: relative;
+  z-index: 2;
+}
+
+h1 { margin-bottom: 16px; font-size: 24px; }
+
+.typing {
+  font-size: 18px;
+  min-height: 24px;
+  margin-bottom: 16px;
+  color: #ff4d6d;
+}
+
+.emotion {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.buttons { position: relative; height: 120px; }
+
+button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.3s ease;
+}
+
+#yesBtn { background: #ff4d6d; color: white; left: 30%; }
+#noBtn { background: #aaa; color: white; right: 30%; }
+
+.hidden { display: none; }
+
+.cats img {
+  width: 120px;
+  margin: 10px;
+  border-radius: 16px;
+  animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* 💗 floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 4s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* 🐱 tiny floating cats (visual only) */
+.cornerCat {
+  position: fixed;
+  width: 70px;
+  opacity: 0.9;
+  pointer-events: none;
+  animation: floatCat 12s linear infinite;
+}
+
+@keyframes floatCat {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(110vw); }
+}
+
+/* 🎬 cinema glow */
+.cinema {
+  position: fixed;
+  inset: 0;
+  background: rgb(236, 166, 228);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  text-align: center;
+  opacity: 0;
+  transition: 2s ease;
+  z-index: 10;
+  padding: 20px;
+  pointer-events: none;
+  text-shadow: 0 0 20px pink;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* 💍 Proposal ring overlay */
+.ringScreen {
+  position: fixed;
+  inset: 0;
+  background: rgba(246, 148, 233, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: 1.5s ease;
+  z-index: 20;
+}
+
+.ring {
+  font-size: 80px;
+  animation: ringPop 1.2s ease forwards, sparkle 2s infinite;
+}
+
+@keyframes ringPop {
+  0% { transform: scale(0) rotate(-180deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes sparkle {
+  0%,100% { text-shadow: 0 0 10px gold; }
+  50% { text-shadow: 0 0 30px gold, 0 0 60px pink; }
+}
+
+.proposalText {
+  margin-top: 20px;
+  font-size: 28px;
+  color: white;
+  text-align: center;
+  opacity: 0;
+  animation: fadeText 2s ease 1.2s forwards;
+}
+
+@keyframes fadeText {
+  to { opacity: 1; }
+}
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(8); opacity: 0; }
+}
+/* 🐾 walking cats forming heart */
+.walkCat {
+  position: fixed;
+  width: 70px;
+  z-index: 15;
+  animation: walkHeart 6s linear forwards;
+}
+
+@keyframes walkHeart {
+  0%   { transform: translate(-10vw, 80vh); }
+  25%  { transform: translate(20vw, 60vh); }
+  50%  { transform: translate(40vw, 40vh); }
+  75%  { transform: translate(60vw, 60vh); }
+  100% { transform: translate(50vw, 50vh); }
+}
+
+/* 💬 talking cat bubble */
+.catTalk {
+  position: fixed;
+  bottom: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 12px 18px;
+  border-radius: 20px;
+  font-size: 18px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  opacity: 0;
+  animation: talkPop 1s ease forwards;
+  z-index: 16;
+}
+
+@keyframes talkPop {
+  from { opacity: 0; transform: translate(-50%, 20px) scale(0.5); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+/* 🌹 falling rose petals */
+.petal {
+  position: fixed;
+  top: -20px;
+  font-size: 20px;
+  animation: fallPetal linear forwards;
+  pointer-events: none;
+  z-index: 25;
+}
+
+@keyframes fallPetal {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* 📜 glowing marry text */
+.marryText {
+  margin-top: 25px;
+  font-size: 34px;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  animation: glowIn 2s ease 1s forwards, pulseGlow 2s infinite 3s;
+}
+
+@keyframes glowIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%,100% { text-shadow: 0 0 10px pink, 0 0 20px red; }
+  50%     { text-shadow: 0 0 25px hotpink, 0 0 45px red; }
+}
+/* 💫 fireworks particles */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: gold;
+  pointer-events: none;
+  z-index: 22;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/14/audio_5c6e5b0a2c.mp3" type="audio/mp3">
+</audio>
+
+<!-- floating decorative cats -->
+<img class="cornerCat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" style="top:10%;">
+<img class="cornerCat" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" style="top:70%; animation-delay:4s;">
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+<h1>Login pannu adhuku munnadi naa anupuna song play panniru 💌</h1>
+<input id="nameInput" placeholder="Enter your name" />
+<input id="passInput" type="password" placeholder="Password (love)" />
+<button onclick="login()" style="position:static;margin-top:10px;background:#ff4d6d;color:white;">Enter</button>
+</div>
+
+<!-- QUESTION -->
+<div class="card hidden" id="questionCard">
+<h1>Will you be my Valentine? ❤️</h1>
+<div class="typing" id="typingText"></div>
+<div class="emotion" id="emotionText"></div>
+
+<div class="buttons">
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😢</button>
+</div>
+</div>
+
+<!-- RESULT -->
+<div class="card hidden" id="resultCard">
+<h1>Enaku Therium🥰</h1>
+<p id="resultMsg"></p>
+<div class="cats" id="cats"></div>
+</div>
+
+<!-- FINAL CINEMATIC -->
+<div class="cinema" id="cinemaText"></div>
+
+<!-- 💍 FINAL PROPOSAL RING -->
+<div class="ringScreen" id="ringScreen">
+  <div class="ring">💍</div>
+  <div class="proposalText" id="proposalMsg"></div>
+</div>
+
+<script>
+const loginCard = document.getElementById('loginCard');
+const questionCard = document.getElementById('questionCard');
+const resultCard = document.getElementById('resultCard');
+const cinema = document.getElementById('cinemaText');
+
+const typingText = document.getElementById('typingText');
+const emotionText = document.getElementById('emotionText');
+const resultMsg = document.getElementById('resultMsg');
+const catsDiv = document.getElementById('cats');
+
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const music = document.getElementById('bgMusic');
+
+let valentineName = "";
+
+function login() {
+const name = document.getElementById('nameInput').value.trim();
+const pass = document.getElementById('passInput').value.trim().toLowerCase();
+
+if (!name || pass !== "love") {
+alert("Wrong password 😜 Hint: love");
+return;
+}
+
+valentineName = name;
+loginCard.classList.add('hidden');
+questionCard.classList.remove('hidden');
+startTyping();
+}
+
+const loveMessage = "Please nallatha solludi en pattu kutti....";
+let i = 0;
+
+function startTyping() {
+function type() {
+if (i < loveMessage.length) {
+typingText.innerHTML += loveMessage.charAt(i);
+i++;
+setTimeout(type, 60);
+}
+}
+type();
+}
+
+const emotions = [
+"Vena 😢",
+"venaaaaammm 🥺",
+"I'm paavam 😭",
+"Kalnenjakaari 😞",
+"Ippo yes amukula 😡 aludhuruvean ",
+"Ippo amuki tha avanum 😂"
+];
+
+const positions = [
+{x: 60, y: 20},
+{x: -60, y: 40},
+{x: 40, y: 70},
+{x: -40, y: 90},
+{x: 0, y: 110}
+];
+
+let moveCount = 0;
+
+function moveNoButton() {
+emotionText.innerText = emotions[Math.min(moveCount, emotions.length - 1)];
+
+if (moveCount >= 5) {
+noBtn.innerText = "Yes 💖";
+yesBtn.innerText = "Yes 💖";
+return;
+}
+
+const pos = positions[moveCount];
+noBtn.style.left = `calc(50% + ${pos.x}px)`;
+noBtn.style.top = `${pos.y}px`;
+
+moveCount++;
+}
+
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('touchstart', moveNoButton);
+
+yesBtn.addEventListener('click', () => {
+  questionCard.classList.add('hidden');
+  resultCard.classList.remove('hidden');
+
+  resultMsg.innerText = `${valentineName}, you made my small Idhayam 💖 so happy 💖`;
+
+  fadeInMusic();
+  showCats();
+  startHearts();
+  startFireworks();   // ⭐ ONLY NEW LINE
+
+  setTimeout(() => {
+    showCinema();
+    setTimeout(showRingProposal, 3500);
+  }, 4000);
+});
+
+
+function showCats() {
+const gifs = [
+"https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",      // jumping hug
+"https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",      // dancing
+"https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif",     // cute roll
+
+// NEW FUNNY CATS 😆
+"https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif",      // keyboard cat
+"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif", // shy peek
+"https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",      // heart eyes
+"https://media.giphy.com/media/5xaOcLGvzHxDKjufnLW/giphy.gif",// blowing kiss
+"https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif"       // sleepy cute
+];
+
+gifs.forEach(src => {
+const img = document.createElement('img');
+img.src = src;
+catsDiv.appendChild(img);
+});
+}
+
+function startHearts() {
+setInterval(() => {
+const heart = document.createElement('div');
+heart.className = 'heart';
+heart.innerText = '💖';
+heart.style.left = Math.random() * 100 + 'vw';
+heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 4000);
+}, 300);
+}
+
+function startFireworks() {
+  setInterval(() => {
+    for (let i = 0; i < 12; i++) {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+      fw.style.left = Math.random()*100 + "vw";
+      fw.style.top = Math.random()*60 + "vh";
+      document.body.appendChild(fw);
+
+      setTimeout(() => fw.remove(), 1000);
+    }
+  }, 800);
+}
+
+function fadeInMusic() {
+music.volume = 0;
+music.play();
+
+let vol = 0;
+const fade = setInterval(() => {
+if (vol >= 1) clearInterval(fade);
+else {
+vol += 0.05;
+music.volume = vol;
+}
+}, 200);
+}
+
+function showCinema() {
+cinema.innerText = `${valentineName} ❤️\n This is only for My cute angel 🐱💖 \n Sorry Cute Devil`;
+cinema.style.opacity = 1;
+}
+
+function showRingProposal() {
+  const ringScreen = document.getElementById("ringScreen");
+  const proposalMsg = document.getElementById("proposalMsg");
+
+  proposalMsg.innerHTML = `
+  ${valentineName} ❤️ <br>
+  Eppavum kooda irukanumnu tha thonuthu irupiya?💖 <br>
+  Valantine days ku first time propose pannirukean 💖
+
+  <div class="marryText">Not possible nu tha solluva but irunthalum, Will you marry me? 💍</div>
+ `;
+
+  
+  ringScreen.style.opacity = 1;
+  ringScreen.style.pointerEvents = "auto";
+  startRosePetals();
+  launchFireworks();
+  
+
+}
+
+function startRosePetals() {
+  setInterval(() => {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerText = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 6000);
+  }, 250);
+}
+function launchFireworks() {
+  const colors = ["#ff4d6d", "gold", "hotpink", "white"];
+
+  for (let i = 0; i < 40; i++) {
+    const spark = document.createElement("div");
+    spark.className = "firework";
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = 80 + Math.random() * 60;
+
+    spark.style.setProperty("--x", Math.cos(angle) * distance + "px");
+    spark.style.setProperty("--y", Math.sin(angle) * distance + "px");
+    spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+    // center behind ring
+    spark.style.left = "50%";
+    spark.style.top = "50%";
+
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 1000);
+  }
+}
+
+
+</script>
+
+</body>
+</html>
